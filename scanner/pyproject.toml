@@ -4,26 +4,26 @@ version = "0.2.0"
 description = "Passive TLS / post-quantum readiness scanner"
 requires-python = ">=3.12"
 dependencies = [
-  "fastapi==0.163.1",
+  "fastapi==0.168.1",
   # Pinned explicitly: FastAPI allows older Starlette releases with known CVEs.
   "starlette==1.10.0",
-  "uvicorn[standard]==0.54.0",
-  "pydantic==2.14.3",
-  "pydantic-settings==2.16.3",
+  "uvicorn[standard]==0.58.0",
+  "pydantic==2.14.4",
+  "pydantic-settings==2.16.4",
   "dnspython==2.9.2",
   "cryptography==50.0.2",
-  "idna==3.20",
-  "psycopg[binary]==3.2.13",
+  "idna==3.22",
+  "psycopg[binary]==3.3.10",
   "weasyprint==70.0",
 ]
 
 [project.optional-dependencies]
 dev = [
   "pytest==9.2.0",
-  "httpx==0.28.1",
-  "ruff==0.14.6",
-  "mypy==2.4.1",
-  "pip-audit==2.9.0",
+  "httpx==0.29.0",
+  "ruff==0.17.7",
+  "mypy==2.5.0",
+  "pip-audit==2.10.1",
 ]
 
 [project.scripts]
