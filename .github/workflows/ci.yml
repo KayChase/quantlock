@@ -1,0 +1,101 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  scanner:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      # Tests need OpenSSL >= 3.5, which the runner doesn't have, so build and
+      # test inside the scanner image. The build itself fails if OpenSSL is too old.
+      - name: Build dev image
+        run: docker build --target dev -t scanner-dev scanner
+      - name: Lint
+        run: docker run --rm scanner-dev sh -c "ruff check . && ruff format --check . && mypy app"
+      - name: Unit tests
+        run: docker run --rm -e SCANNER_API_TOKEN=$(openssl rand -hex 32) scanner-dev pytest -q -m "not live"
+      - name: Dependency audit
+        run: docker run --rm scanner-dev pip-audit
+      - name: Build prod image
+        run: docker build --target prod scanner
+
+  bench:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      # Same reason as the scanner: needs OpenSSL >= 3.5, so test inside the image.
+      - name: Build dev image
+        run: docker build --target dev -t bench-dev bench
+      - name: Lint
+        run: docker run --rm bench-dev sh -c "ruff check . && ruff format --check . && mypy bench"
+      - name: Tests (engine runs against the local test server on loopback)
+        run: docker run --rm bench-dev pytest -q
+      - name: Dependency audit
+        run: docker run --rm bench-dev pip-audit
+      - name: Build engine and target images
+        run: docker build --target engine bench && docker build --target target bench
+
+  schema-drift:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: pip install ./scanner && cd scanner && python -m app.export_schema
+      - run: cd web && npm ci && npm run gen:types
+      - name: Fail if generated files changed
+        run: git diff --exit-code -- shared/schema web/lib/types
+
+  web:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: "24", cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # Runtime dependencies must have no high/critical advisories: this blocks the build.
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+      # Dev tooling (linters, test runner, generators) is reported but doesn't block:
+      # those advisories sometimes have no patched release yet and never ship to users.
+      - name: Audit dev tooling (report only)
+        run: npm audit --audit-level=high || echo "::warning::Dev-tooling advisories found (see log). Not shipped to users; revisit when patches exist."
+
+  database:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: supabase/setup-cli@v3
+        with: { version: latest }
+      - run: supabase db start
+      - run: supabase test db
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - name: Worker + queue tests against the database
+        working-directory: scanner
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:postgres@127.0.0.1:54322/postgres
+          SCANNER_API_TOKEN: ci-only-token-not-a-secret-0123456789abcdef
+        run: |
+          pip install -e ".[dev]"
+          pytest -q -m db
+      - name: Fail if generated database types are stale
+        run: |
+          supabase gen types typescript > /tmp/database.ts
+          npx --yes prettier@3.10.1 --write /tmp/database.ts >/dev/null
+          diff -u web/lib/types/database.ts /tmp/database.ts

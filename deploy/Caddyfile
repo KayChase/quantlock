@@ -1,0 +1,14 @@
+# Automatic HTTPS (Let's Encrypt) for the scanner API. The scanner itself still
+# requires the bearer token on every endpoint except /livez.
+{$SCANNER_HOSTNAME} {
+	encode gzip
+	# Large enough for report HTML sent to /render-pdf; nothing else needs more.
+	request_body {
+		max_size 10MB
+	}
+	reverse_proxy scanner:8000
+	header {
+		-Server
+		Strict-Transport-Security "max-age=63072000"
+	}
+}

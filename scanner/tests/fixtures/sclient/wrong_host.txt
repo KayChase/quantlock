@@ -1,0 +1,107 @@
+Connecting to 104.154.89.105
+depth=0 CN=*.badssl.com
+verify error:num=62:hostname mismatch
+verify return:1
+depth=3 C=US, O=Internet Security Research Group, CN=ISRG Root X1
+verify return:1
+depth=2 C=US, O=ISRG, CN=Root YR
+verify return:1
+depth=1 C=US, O=Let's Encrypt, CN=YR1
+verify return:1
+depth=0 CN=*.badssl.com
+verify return:1
+CONNECTED(00000003)
+---
+Certificate chain
+ 0 s:CN=*.badssl.com
+   i:C=US, O=Let's Encrypt, CN=YR1
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep 29 20:02:56 2026 GMT; NotAfter: Dec 28 20:02:55 2026 GMT
+ 1 s:C=US, O=Let's Encrypt, CN=YR1
+   i:C=US, O=ISRG, CN=Root YR
+   a:PKEY: RSA, 2048 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: Sep  3 00:00:00 2025 GMT; NotAfter: Sep  2 23:59:59 2028 GMT
+ 2 s:C=US, O=ISRG, CN=Root YR
+   i:C=US, O=Internet Security Research Group, CN=ISRG Root X1
+   a:PKEY: RSA, 4096 (bit); sigalg: sha256WithRSAEncryption
+   v:NotBefore: May 13 00:00:00 2026 GMT; NotAfter: Sep  2 23:59:59 2032 GMT
+---
+Server certificate
+-----BEGIN CERTIFICATE-----
+MIIE/zCCA+egAwIBAgISBlxiwdU2G9fmlRJjpnBkBjk0MA0GCSqGSIb3DQEBCwUA
+MDMxCzAJBgNVBAYTAlVTMRYwFAYDVQQKEw1MZXQncyBFbmNyeXB0MQwwCgYDVQQD
+EwNZUjEwHhcNMjYwOTI5MjAwMjU2WhcNMjYxMjI4MjAwMjU1WjAXMRUwEwYDVQQD
+DAwqLmJhZHNzbC5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQCu
+GPM37Z6OgQLd6QRN4TUVvc8NxZ1+EtR8M+EWbVWb+2v4LERvxRvN3ByvCAAZTR2O
+yMBRb1xbiqmfQt1xzZgFVygC2d8MHiKSfOTXec47ligR62A2fPmeUcMopFNemJzd
+SJ2q4RB1sdCutv2eXLEJGtbLsKFCoTBjYNOfg8O4PHI5AL/YATgxLMSieY2mTv6/
+fftVZ8lVNa65SwGR9ICtdTGhBy7iifyvcLaDUwvXucpKH6pepYjEUTFLtjws+Q51
+5i4RHh0xrqY97P9WG/Vj+Gsm+qYV0FHs/sE+qGJhyEt6teKUIXp8AmRjuJLSylxr
+68N2qJiQaGbsBYbXBk2PAgMBAAGjggInMIICIzAOBgNVHQ8BAf8EBAMCBaAwEwYD
+VR0lBAwwCgYIKwYBBQUHAwEwDAYDVR0TAQH/BAIwADAdBgNVHQ4EFgQUS+OeWa3e
+iWsz0wtEFKK0ww+P/pcwHwYDVR0jBBgwFoAUHy81vkYUgs1Asa55LFV4+vfUaPsw
+MwYIKwYBBQUHAQEEJzAlMCMGCCsGAQUFBzAChhdodHRwOi8veXIxLmkubGVuY3Iu
+b3JnLzAjBgNVHREEHDAaggwqLmJhZHNzbC5jb22CCmJhZHNzbC5jb20wEwYDVR0g
+BAwwCjAIBgZngQwBAgEwLgYDVR0fBCcwJTAjoCGgH4YdaHR0cDovL3lyMS5jLmxl
+bmNyLm9yZy81My5jcmwwggENBgorBgEEAdZ5AgQCBIH+BIH7APkAdwDCMX5XRRmj
+Re5/ON6ykEHrx8IhWiK/f9W1rXaa2Q5SzQAAAaDu+O+2AAAEAwBIMEYCIQCltbzV
+Pre77XfQ7IQXoMW7gL5Klry1UzpTIQxeuLEAxgIhAMSFGiTYkIrojZDTl980aZzL
+VO05nug+qoq9H2XtUv4yAH4AJuNkblhpISO8ND9HJDWbN5LNJFqI2BXTkzP9mRir
+RyMAAAGg7vjllwAIAAAFAEfwr6MEAwBHMEUCIQDT0xNru0iThHMzOb35RezPBcXW
+1xYQIQf67RbwBQ+8VQIgIW/gtjqJZDzMdjSI7iMfy8OGRlDR+5/ennx2I5xCXVQw
+DQYJKoZIhvcNAQELBQADggEBAE8xDKe9IJf2o4dDS5yG3I8jYxY9EDp583WtCObO
+YvpeLM9lRTunOxD4vGra+5pax687K3NXCIQZS8MjQcNq6NuEqZybtvH06iuRh8s5
+AS5qaZYp1QkSQ1SyOzZp93yz7QGG8DMajV3HKkhXQt/Ft0KggqikeaetlHbYcP6b
+nT/glbm0cYFNLBesXWSB13/TRyidU6SdWS9vLgFp16e7Fl+QlqnfpsyPwz+dILNz
+zg40tolJzZ7yMMIOa0oP3SZUYBNmYtzlVfPHf4f6z5pdydVBqiKQRzxgAX4huw5r
+fm/lmKJw34kjJqiPFoi9A07j47PJZ6QptTcVNiP29cdsIAc=
+-----END CERTIFICATE-----
+subject=CN=*.badssl.com
+issuer=C=US, O=Let's Encrypt, CN=YR1
+---
+No client certificate CA names sent
+Peer signing digest: SHA512
+Peer signature type: rsa_pkcs1_sha512
+Peer Temp Key: ECDH, prime256v1, 256 bits
+---
+SSL handshake has read 4770 bytes and written 1678 bytes
+Verification error: hostname mismatch
+---
+New, TLSv1.2, Cipher is ECDHE-RSA-AES128-GCM-SHA256
+Protocol: TLSv1.2
+Server public key is 2048 bit
+Secure Renegotiation IS supported
+Compression: NONE
+Expansion: NONE
+No ALPN negotiated
+SSL-Session:
+    Protocol  : TLSv1.2
+    Cipher    : ECDHE-RSA-AES128-GCM-SHA256
+    Session-ID: 8B26086D02DFA18CB3BB26EE878DF649F1201928341C666C79F9D88C7296DF06
+    Session-ID-ctx: 
+    Master-Key: 63DDB5CCD621DB0E9A0CFCCC69ED94C2A4A26F7DB070EBB04E8CDA36174157E2BDE700598B76A0F56D31D23B3F01BA0F
+    PSK identity: None
+    PSK identity hint: None
+    SRP username: None
+    TLS session ticket lifetime hint: 300 (seconds)
+    TLS session ticket:
+    0000 - 60 2c 63 a2 33 d2 88 ad-cb 1c 6e 6e 1f c3 b0 50   `,c.3.....nn...P
+    0010 - 7e 02 a0 1f 65 b4 8d 13-86 8c 67 db 33 8b c1 80   ~...e.....g.3...
+    0020 - fa 6a 22 d5 e7 77 92 89-dd d6 79 2e ed 90 4d be   .j"..w....y...M.
+    0030 - ab 01 d5 75 d0 47 3f 8f-ab b9 0e 59 81 0c eb f3   ...u.G?....Y....
+    0040 - 98 58 8d 23 c6 42 8e 69-13 d5 7f 51 69 6a 0a 1a   .X.#.B.i...Qij..
+    0050 - 74 0a 5c 5e 52 b0 2a b4-33 29 db 3b d8 96 e8 ba   t.\^R.*.3).;....
+    0060 - 05 09 db 83 50 a7 d3 01-b5 15 d7 ac c9 a4 26 63   ....P.........&c
+    0070 - e9 c1 a1 83 fa 06 f8 f2-aa 7e 35 fc d1 38 91 e6   .........~5..8..
+    0080 - 5e 26 c8 9f 59 54 81 a9-31 9f 6c 63 a1 31 89 98   ^&..YT..1.lc.1..
+    0090 - a7 85 8c 65 dc 8a 47 9c-b0 42 bc a0 f0 55 3b 9e   ...e..G..B...U;.
+    00a0 - 90 19 9f 30 4e 88 52 70-69 a7 39 37 e3 97 46 28   ...0N.Rpi.97..F(
+    00b0 - 86 8a 35 66 98 9e ee c8-bb 0f 30 a1 fc 17 b5 23   ..5f......0....#
+    00c0 - da 27 6f f5 e8 e1 1e ee-0e 0d 62 05 cd 31 e5 87   .'o.......b..1..
+
+    Start Time: 1794894850
+    Timeout   : 7200 (sec)
+    Verify return code: 62 (hostname mismatch)
+    Extended master secret: no
+---
+DONE

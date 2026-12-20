@@ -1,0 +1,41 @@
+# Production: scanner + worker on one small Linux server, with Caddy in front for
+# HTTPS. The web app runs on Vercel and calls the scanner over HTTPS with the
+# bearer token. The database is Supabase (hosted). See docs/deployment.md.
+#
+#   cd deploy && docker compose --env-file ../.env.production up -d --build
+services:
+  scanner:
+    build: { context: ../scanner, target: prod }
+    environment:
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN:?set SCANNER_API_TOKEN}
+    # No published port: only Caddy (same Docker network) can reach it.
+    restart: unless-stopped
+
+  worker:
+    build: { context: ../scanner, target: prod }
+    command: ["python", "-m", "app.worker"]
+    environment:
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN}
+      # Supabase "Session pooler" or direct connection string (NOT the transaction
+      # pooler on :6543, which drops the worker's LISTEN). Bypasses RLS: worker only.
+      DATABASE_URL: ${WORKER_DATABASE_URL:?set WORKER_DATABASE_URL}
+      CERTSPOTTER_API_KEY: ${CERTSPOTTER_API_KEY:-}
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.10
+    ports: ["80:80", "443:443"]
+    environment:
+      SCANNER_HOSTNAME: ${SCANNER_HOSTNAME:?set SCANNER_HOSTNAME, e.g. scanner.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [scanner]
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
+  caddy_config:

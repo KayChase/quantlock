@@ -1,0 +1,1388 @@
+{
+  "$defs": {
+    "CertInfo": {
+      "properties": {
+        "curve": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Curve"
+        },
+        "days_until_expiry": {
+          "title": "Days Until Expiry",
+          "type": "integer"
+        },
+        "issuer": {
+          "title": "Issuer",
+          "type": "string"
+        },
+        "key_size": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Key Size"
+        },
+        "key_type": {
+          "enum": [
+            "RSA",
+            "EC",
+            "Ed25519",
+            "Ed448",
+            "DSA",
+            "other"
+          ],
+          "title": "Key Type",
+          "type": "string"
+        },
+        "not_after": {
+          "format": "date-time",
+          "title": "Not After",
+          "type": "string"
+        },
+        "not_before": {
+          "format": "date-time",
+          "title": "Not Before",
+          "type": "string"
+        },
+        "quantum_vulnerable": {
+          "description": "Key algorithm can be broken by a large quantum computer (Shor)",
+          "title": "Quantum Vulnerable",
+          "type": "boolean"
+        },
+        "sans": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Sans",
+          "type": "array"
+        },
+        "self_signed": {
+          "title": "Self Signed",
+          "type": "boolean"
+        },
+        "serial_hex": {
+          "title": "Serial Hex",
+          "type": "string"
+        },
+        "sha256_fingerprint": {
+          "title": "Sha256 Fingerprint",
+          "type": "string"
+        },
+        "signature_algorithm": {
+          "title": "Signature Algorithm",
+          "type": "string"
+        },
+        "subject": {
+          "title": "Subject",
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "issuer",
+        "serial_hex",
+        "not_before",
+        "not_after",
+        "days_until_expiry",
+        "key_type",
+        "key_size",
+        "curve",
+        "signature_algorithm",
+        "sans",
+        "self_signed",
+        "sha256_fingerprint",
+        "quantum_vulnerable"
+      ],
+      "title": "CertInfo",
+      "type": "object"
+    },
+    "CertificateCheck": {
+      "properties": {
+        "chain": {
+          "default": [],
+          "description": "Leaf first, as served",
+          "items": {
+            "$ref": "#/$defs/CertInfo"
+          },
+          "title": "Chain",
+          "type": "array"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "hostname_match": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hostname Match"
+        },
+        "leaf": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CertInfo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "trusted": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trusted"
+        },
+        "verify_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verify Code"
+        },
+        "verify_message": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Verify Message"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "leaf",
+        "chain",
+        "trusted",
+        "verify_code",
+        "verify_message",
+        "hostname_match",
+        "evidence_id"
+      ],
+      "title": "CertificateCheck",
+      "type": "object"
+    },
+    "CipherSuite": {
+      "properties": {
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "weaknesses": {
+          "default": [],
+          "items": {
+            "enum": [
+              "insecure",
+              "no_forward_secrecy",
+              "cbc_mode"
+            ],
+            "type": "string"
+          },
+          "title": "Weaknesses",
+          "type": "array"
+        }
+      },
+      "required": [
+        "name",
+        "weaknesses"
+      ],
+      "title": "CipherSuite",
+      "type": "object"
+    },
+    "CipherSuitesCheck": {
+      "properties": {
+        "complete": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "False if enumeration stopped at the probe cap",
+          "title": "Complete"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "has_insecure": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Has Insecure"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "tls12": {
+          "default": [],
+          "description": "In the order discovered",
+          "items": {
+            "$ref": "#/$defs/CipherSuite"
+          },
+          "title": "Tls12",
+          "type": "array"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "tls12",
+        "complete",
+        "has_insecure",
+        "evidence_ids"
+      ],
+      "title": "CipherSuitesCheck",
+      "type": "object"
+    },
+    "DefaultHandshakeCheck": {
+      "properties": {
+        "cipher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cipher"
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "negotiated_group": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Negotiated Group"
+        },
+        "offered_groups": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Offered Groups",
+          "type": "array"
+        },
+        "pq_negotiated": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pq Negotiated"
+        },
+        "protocol": {
+          "anyOf": [
+            {
+              "enum": [
+                "TLSv1.0",
+                "TLSv1.1",
+                "TLSv1.2",
+                "TLSv1.3"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Protocol"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "offered_groups",
+        "protocol",
+        "cipher",
+        "negotiated_group",
+        "pq_negotiated",
+        "evidence_id"
+      ],
+      "title": "DefaultHandshakeCheck",
+      "type": "object"
+    },
+    "Evidence": {
+      "properties": {
+        "check": {
+          "title": "Check",
+          "type": "string"
+        },
+        "command": {
+          "title": "Command",
+          "type": "string"
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "exit_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Exit Code"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "output": {
+          "description": "Raw tool output, possibly truncated",
+          "title": "Output",
+          "type": "string"
+        },
+        "truncated": {
+          "default": false,
+          "title": "Truncated",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "check",
+        "command",
+        "exit_code",
+        "duration_ms",
+        "output",
+        "truncated"
+      ],
+      "title": "Evidence",
+      "type": "object"
+    },
+    "HTTPCheck": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "hsts": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Raw Strict-Transport-Security value",
+          "title": "Hsts"
+        },
+        "hsts_include_subdomains": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hsts Include Subdomains"
+        },
+        "hsts_max_age": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hsts Max Age"
+        },
+        "hsts_preload": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hsts Preload"
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Location"
+        },
+        "server_header": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Server Header"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "status_code": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Code"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "status_code",
+        "location",
+        "server_header",
+        "hsts",
+        "hsts_max_age",
+        "hsts_include_subdomains",
+        "hsts_preload",
+        "evidence_id"
+      ],
+      "title": "HTTPCheck",
+      "type": "object"
+    },
+    "HealthResponse": {
+      "properties": {
+        "openssl_meets_minimum": {
+          "title": "Openssl Meets Minimum",
+          "type": "boolean"
+        },
+        "openssl_version": {
+          "description": "Full `openssl version` output",
+          "title": "Openssl Version",
+          "type": "string"
+        },
+        "pq_groups_available": {
+          "description": "PQ hybrid groups proven by a loopback handshake at startup",
+          "items": {
+            "type": "string"
+          },
+          "title": "Pq Groups Available",
+          "type": "array"
+        },
+        "scanner_version": {
+          "title": "Scanner Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "degraded"
+          ],
+          "title": "Status",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "scanner_version",
+        "openssl_version",
+        "openssl_meets_minimum",
+        "pq_groups_available"
+      ],
+      "title": "HealthResponse",
+      "type": "object"
+    },
+    "HostingCheck": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "provider": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Best guess, or None if unknown",
+          "title": "Provider"
+        },
+        "signals": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/HostingSignal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "provider",
+        "signals"
+      ],
+      "title": "HostingCheck",
+      "type": "object"
+    },
+    "HostingSignal": {
+      "properties": {
+        "detail": {
+          "title": "Detail",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "cname",
+            "header",
+            "ptr",
+            "mx"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "detail",
+        "provider"
+      ],
+      "title": "HostingSignal",
+      "type": "object"
+    },
+    "LegacyCryptoCheck": {
+      "description": "Weak ciphers and SSL 3.0, probed with raw ClientHellos (see checks/rawhello.py)\nbecause our OpenSSL can't offer them.",
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "evidence_ids": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence Ids",
+          "type": "array"
+        },
+        "families": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/WeakCipherFamily"
+          },
+          "title": "Families",
+          "type": "array"
+        },
+        "ssl3_supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Ssl3 Supported"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "families",
+        "ssl3_supported",
+        "evidence_ids"
+      ],
+      "title": "LegacyCryptoCheck",
+      "type": "object"
+    },
+    "PQCheck": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "groups": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/PQGroupResult"
+          },
+          "title": "Groups",
+          "type": "array"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "True if any PQ hybrid group was accepted; None if inconclusive",
+          "title": "Supported"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "supported",
+        "groups"
+      ],
+      "title": "PQCheck",
+      "type": "object"
+    },
+    "PQGroupResult": {
+      "properties": {
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "group": {
+          "title": "Group",
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "connection_failed",
+            "local_error"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Supported"
+        }
+      },
+      "required": [
+        "group",
+        "supported",
+        "outcome",
+        "evidence_id"
+      ],
+      "title": "PQGroupResult",
+      "type": "object"
+    },
+    "ScanRequest": {
+      "properties": {
+        "hostname": {
+          "maxLength": 300,
+          "minLength": 1,
+          "title": "Hostname",
+          "type": "string"
+        },
+        "port": {
+          "default": 443,
+          "maximum": 65535,
+          "minimum": 1,
+          "title": "Port",
+          "type": "integer"
+        },
+        "profile": {
+          "default": "full",
+          "description": "quick skips TLS 1.2 cipher enumeration (used by the public free check)",
+          "enum": [
+            "quick",
+            "full"
+          ],
+          "title": "Profile",
+          "type": "string"
+        },
+        "protocol": {
+          "default": "https",
+          "description": "smtp = STARTTLS on a mail server (normally port 25)",
+          "enum": [
+            "https",
+            "smtp"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        }
+      },
+      "required": [
+        "hostname",
+        "port",
+        "profile",
+        "protocol"
+      ],
+      "title": "ScanRequest",
+      "type": "object"
+    },
+    "ScanResult": {
+      "properties": {
+        "certificate": {
+          "$ref": "#/$defs/CertificateCheck",
+          "default": {
+            "chain": [],
+            "error": null,
+            "evidence_id": null,
+            "hostname_match": null,
+            "leaf": null,
+            "state": "not_checked",
+            "trusted": null,
+            "verify_code": null,
+            "verify_message": null
+          }
+        },
+        "checked_at": {
+          "format": "date-time",
+          "title": "Checked At",
+          "type": "string"
+        },
+        "cipher_suites": {
+          "$ref": "#/$defs/CipherSuitesCheck",
+          "default": {
+            "complete": null,
+            "error": null,
+            "evidence_ids": [],
+            "has_insecure": null,
+            "state": "not_checked",
+            "tls12": []
+          }
+        },
+        "cname_chain": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Cname Chain",
+          "type": "array"
+        },
+        "connected_ip": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Connected Ip"
+        },
+        "default_handshake": {
+          "$ref": "#/$defs/DefaultHandshakeCheck",
+          "default": {
+            "cipher": null,
+            "error": null,
+            "evidence_id": null,
+            "negotiated_group": null,
+            "offered_groups": [],
+            "pq_negotiated": null,
+            "protocol": null,
+            "state": "not_checked"
+          }
+        },
+        "duration_ms": {
+          "title": "Duration Ms",
+          "type": "integer"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "hosting": {
+          "$ref": "#/$defs/HostingCheck",
+          "default": {
+            "error": null,
+            "provider": null,
+            "signals": [],
+            "state": "not_checked"
+          }
+        },
+        "hostname": {
+          "title": "Hostname",
+          "type": "string"
+        },
+        "http": {
+          "$ref": "#/$defs/HTTPCheck",
+          "default": {
+            "error": null,
+            "evidence_id": null,
+            "hsts": null,
+            "hsts_include_subdomains": null,
+            "hsts_max_age": null,
+            "hsts_preload": null,
+            "location": null,
+            "server_header": null,
+            "state": "not_checked",
+            "status_code": null
+          }
+        },
+        "legacy_crypto": {
+          "$ref": "#/$defs/LegacyCryptoCheck",
+          "default": {
+            "error": null,
+            "evidence_ids": [],
+            "families": [],
+            "ssl3_supported": null,
+            "state": "not_checked"
+          }
+        },
+        "openssl_version": {
+          "title": "Openssl Version",
+          "type": "string"
+        },
+        "port": {
+          "title": "Port",
+          "type": "integer"
+        },
+        "posture": {
+          "default": "not_checked",
+          "enum": [
+            "pq_ready",
+            "tls13_no_pq",
+            "legacy",
+            "unreachable",
+            "not_checked"
+          ],
+          "title": "Posture",
+          "type": "string"
+        },
+        "pq": {
+          "$ref": "#/$defs/PQCheck",
+          "default": {
+            "error": null,
+            "groups": [],
+            "state": "not_checked",
+            "supported": null
+          }
+        },
+        "protocol": {
+          "default": "https",
+          "enum": [
+            "https",
+            "smtp"
+          ],
+          "title": "Protocol",
+          "type": "string"
+        },
+        "resolved_ips": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Resolved Ips",
+          "type": "array"
+        },
+        "scanner_version": {
+          "title": "Scanner Version",
+          "type": "string"
+        },
+        "schema_version": {
+          "default": "2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "ok",
+            "unreachable",
+            "blocked",
+            "invalid",
+            "no_tls",
+            "error"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "status_detail": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Status Detail"
+        },
+        "tls_versions": {
+          "$ref": "#/$defs/TLSVersionsCheck",
+          "default": {
+            "error": null,
+            "legacy_enabled": null,
+            "results": [],
+            "state": "not_checked"
+          }
+        }
+      },
+      "required": [
+        "schema_version",
+        "hostname",
+        "port",
+        "protocol",
+        "status",
+        "status_detail",
+        "posture",
+        "resolved_ips",
+        "connected_ip",
+        "cname_chain",
+        "checked_at",
+        "duration_ms",
+        "scanner_version",
+        "openssl_version",
+        "default_handshake",
+        "pq",
+        "tls_versions",
+        "certificate",
+        "cipher_suites",
+        "legacy_crypto",
+        "http",
+        "hosting",
+        "evidence"
+      ],
+      "title": "ScanResult",
+      "type": "object"
+    },
+    "TLSVersionResult": {
+      "properties": {
+        "cipher": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cipher"
+        },
+        "evidence_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evidence Id"
+        },
+        "outcome": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "connection_failed",
+            "local_error"
+          ],
+          "title": "Outcome",
+          "type": "string"
+        },
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "None when the probe was inconclusive",
+          "title": "Supported"
+        },
+        "version": {
+          "enum": [
+            "TLSv1.0",
+            "TLSv1.1",
+            "TLSv1.2",
+            "TLSv1.3"
+          ],
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "supported",
+        "outcome",
+        "cipher",
+        "evidence_id"
+      ],
+      "title": "TLSVersionResult",
+      "type": "object"
+    },
+    "TLSVersionsCheck": {
+      "properties": {
+        "error": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Error"
+        },
+        "legacy_enabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "TLS 1.0 or 1.1 accepted by the server",
+          "title": "Legacy Enabled"
+        },
+        "results": {
+          "default": [],
+          "items": {
+            "$ref": "#/$defs/TLSVersionResult"
+          },
+          "title": "Results",
+          "type": "array"
+        },
+        "state": {
+          "default": "not_checked",
+          "enum": [
+            "completed",
+            "not_checked",
+            "error"
+          ],
+          "title": "State",
+          "type": "string"
+        }
+      },
+      "required": [
+        "state",
+        "error",
+        "results",
+        "legacy_enabled"
+      ],
+      "title": "TLSVersionsCheck",
+      "type": "object"
+    },
+    "WeakCipherFamily": {
+      "properties": {
+        "accepted": {
+          "default": [],
+          "description": "IANA names the server agreed to",
+          "items": {
+            "type": "string"
+          },
+          "title": "Accepted",
+          "type": "array"
+        },
+        "family": {
+          "enum": [
+            "rc4",
+            "3des",
+            "des",
+            "export",
+            "null",
+            "anon"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "offered": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Offered",
+          "type": "array"
+        },
+        "supported": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "None if the probes couldn't reach a conclusion",
+          "title": "Supported"
+        }
+      },
+      "required": [
+        "family",
+        "supported",
+        "accepted",
+        "offered"
+      ],
+      "title": "WeakCipherFamily",
+      "type": "object"
+    }
+  },
+  "title": "ScannerSchema"
+}

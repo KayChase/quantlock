@@ -1,0 +1,66 @@
+[
+	{
+		"id": "17198709493",
+		"tbs_sha256": "5ed14ddf22789b28961d67eab8fe2f2c58382b2c28126354a19fd70c6ea64e30",
+		"cert_sha256": "196a142ecd79d369f09fdacbb151a7570419cb75fe87b1501618ac88a0d83b3c",
+		"dns_names": [
+			"revoked.badssl.com"
+		],
+		"pubkey_sha256": "bbcc6fdd73e20d311c1c39a3be6270feb468f8de19a68ff309b1a98b75f45f4b",
+		"not_before": "2026-09-15T20:02:51Z",
+		"not_after": "2026-12-14T20:02:50Z",
+		"revoked": true
+	},
+	{
+		"id": "17487277625",
+		"tbs_sha256": "6d70eacf08fbd47d13d9c331134b758aaae1d4d498aa8e2400fabf43edaeb778",
+		"cert_sha256": "f9e44a052254792df5646aef30ad59348d4cf906670089de9156cd8ab8b266df",
+		"dns_names": [
+			"*.badssl.com",
+			"badssl.com"
+		],
+		"pubkey_sha256": "d5103690167cd0a97fcdb5695e97245ac536410cd437beda825a79cee19301a4",
+		"not_before": "2026-09-29T20:02:44Z",
+		"not_after": "2026-12-28T20:02:43Z",
+		"revoked": false
+	},
+	{
+		"id": "17487280624",
+		"tbs_sha256": "8820ce82e613b1c41a8926d78c81df0945d1b318f1a031084dac4ab43a7c280b",
+		"cert_sha256": "101154813e8fdab6ba4fab575185c1a13944bcec1d849ae2cd94a073494997e3",
+		"dns_names": [
+			"*.badssl.com",
+			"badssl.com"
+		],
+		"pubkey_sha256": "04d0496afe3d30b4adb36761e072253c0599cf6b55c06eaa9693211efec8ca0d",
+		"not_before": "2026-09-29T20:02:56Z",
+		"not_after": "2026-12-28T20:02:55Z",
+		"revoked": false
+	},
+	{
+		"id": "17487281884",
+		"tbs_sha256": "a9aab527860691d4d31558d3720f688dba7336e29119d3e10335f8396c26b0f7",
+		"cert_sha256": "5b6d7d8375ce0e7fc9edf9a43d61e3435823729d35dc4d25cd696394fe6513a7",
+		"dns_names": [
+			"*.badssl.com",
+			"badssl.com"
+		],
+		"pubkey_sha256": "ea0f31e2c99222f6a6ccdaef0fec38583df205499c6d34d651aeb8d78be5bceb",
+		"not_before": "2026-09-29T20:03:06Z",
+		"not_after": "2026-12-28T20:03:05Z",
+		"revoked": false
+	},
+	{
+		"id": "17487284704",
+		"tbs_sha256": "e47e3ecc4f3b5c16c1573b4d29eb2e6cca1a37daeacd2ba237b46f051b6945c2",
+		"cert_sha256": "04c27d6a469f4f9b6e382385f1db17b8486cb6ae1c1fc73aa0957e9922626e15",
+		"dns_names": [
+			"*.badssl.com",
+			"badssl.com"
+		],
+		"pubkey_sha256": "800bd3b2f09b118a1b4e71239c3b75c434f4b9a6401ab30ed85c744d3a904598",
+		"not_before": "2026-09-29T20:02:50Z",
+		"not_after": "2026-12-28T20:02:49Z",
+		"revoked": false
+	}
+]

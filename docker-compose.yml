@@ -1,0 +1,119 @@
+# Local stack: web + scanner. Supabase (Postgres, Auth, Studio) runs separately
+# via `supabase start`, which manages its own containers.
+services:
+  scanner:
+    build:
+      context: ./scanner
+      target: prod
+    environment:
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN:?set SCANNER_API_TOKEN in .env}
+    # Bound to localhost only so it's reachable for curl testing, never from the LAN.
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  # Background worker: org scans and subdomain discovery from the scan_jobs queue.
+  worker:
+    build:
+      context: ./scanner
+      target: prod
+    command: ["python", "-m", "app.worker"]
+    environment:
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN}
+      # Direct Postgres access (bypasses RLS). Worker only; never give this to web.
+      DATABASE_URL: ${WORKER_DATABASE_URL:-postgresql://postgres:postgres@host.docker.internal:54322/postgres}
+      CERTSPOTTER_API_KEY: ${CERTSPOTTER_API_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      disable: true
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ./web
+      args:
+        NEXT_PUBLIC_SUPABASE_URL: ${NEXT_PUBLIC_SUPABASE_URL:-http://127.0.0.1:54321}
+        NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+        NEXT_PUBLIC_PRODUCT_NAME: ${NEXT_PUBLIC_PRODUCT_NAME:-}
+        NEXT_PUBLIC_CONTACT_EMAIL: ${NEXT_PUBLIC_CONTACT_EMAIL:-}
+        NEXT_PUBLIC_BOOKING_URL: ${NEXT_PUBLIC_BOOKING_URL:-}
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:3000}
+        NEXT_PUBLIC_PLAUSIBLE_DOMAIN: ${NEXT_PUBLIC_PLAUSIBLE_DOMAIN:-}
+        NEXT_PUBLIC_PLAUSIBLE_SCRIPT: ${NEXT_PUBLIC_PLAUSIBLE_SCRIPT:-}
+    environment:
+      SCANNER_URL: http://scanner:8000
+      SCANNER_API_TOKEN: ${SCANNER_API_TOKEN}
+      APP_SECRET: ${APP_SECRET:?set APP_SECRET in .env}
+      EMAIL_FROM: ${EMAIL_FROM:-QuantLock <reports@pqc-dev.test>}
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      MAILPIT_URL: ${MAILPIT_URL_FROM_DOCKER:-http://host.docker.internal:54324}
+      NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-http://127.0.0.1:3000}
+      CRON_SECRET: ${CRON_SECRET:?set CRON_SECRET in .env}
+      AUDIT_REQUEST_NOTIFY: ${AUDIT_REQUEST_NOTIFY:-}
+      # Benchmark lab (admin only). Unset in production, which turns the lab off.
+      BENCH_URL: http://bench:8100
+      BENCH_API_TOKEN: ${BENCH_API_TOKEN:-}
+      NEXT_PUBLIC_BOOKING_URL: ${NEXT_PUBLIC_BOOKING_URL:-}
+      # Server-side calls from inside the container reach the host's Supabase here.
+      NEXT_PUBLIC_SUPABASE_URL: ${SUPABASE_URL_FROM_DOCKER:-http://host.docker.internal:54321}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${NEXT_PUBLIC_SUPABASE_ANON_KEY:-}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [default, benchnet]
+    depends_on:
+      scanner:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  # Local stand-in for Vercel Cron: calls the web app's tick endpoint every minute.
+  cron:
+    image: curlimages/curl:8.11.1
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - 'while true; do sleep 60; curl -s -X POST -H "Authorization: Bearer $$CRON_SECRET" http://web:3000/api/cron/tick; echo; done'
+    environment:
+      CRON_SECRET: ${CRON_SECRET}
+    depends_on: [web]
+    restart: unless-stopped
+
+  # ---------------------------------------------------------------- benchmark lab
+  # Load engine + PQC benchmark. On `benchnet` ONLY: an internal network with no
+  # route to the internet, so it physically cannot send traffic anywhere except
+  # the test server below (and answer the web app). Local development only; it is
+  # deliberately not part of deploy/compose.yml.
+  bench:
+    build:
+      context: ./bench
+      target: engine
+    environment:
+      BENCH_API_TOKEN: ${BENCH_API_TOKEN:?set BENCH_API_TOKEN in .env}
+      BENCH_TARGET_URL: http://bench-target:8200
+    volumes:
+      - bench-data:/data
+    networks: [benchnet]
+    cpus: "2.0"
+    mem_limit: 768m
+    pids_limit: 256
+    depends_on: [bench-target]
+    restart: unless-stopped
+
+  # The dedicated test server: the only thing the lab ever sends traffic to.
+  # Limits are deliberate, so it has a real, reproducible breaking point.
+  bench-target:
+    build:
+      context: ./bench
+      target: target
+    networks: [benchnet]
+    cpus: "1.0"
+    mem_limit: 256m
+    pids_limit: 128
+    restart: unless-stopped
+
+networks:
+  benchnet:
+    internal: true
+
+volumes:
+  bench-data:
